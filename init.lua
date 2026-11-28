@@ -60,6 +60,8 @@ lazy.setup({
 	ui = { border = vim.o.winborder },
 })
 
+vim.lsp.enable("tailwind_css")
+
 require("keymaps"):setup()
 require("highlights"):setup()
 require("filetypes"):setup()
