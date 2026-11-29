@@ -40,6 +40,7 @@ function Highlights:get()
 		CursorLine = { bg = cursor_line_bg },
 		FloatBorder = { fg = colors.mauve, bg = colors.mantle },
 		PmenuSel = { bg = cursor_line_bg, bold = true },
+		DiffDelete = { fg = colors.surface1 },
 
 		-- Snacks
 		SnacksTitle = { fg = colors.peach, bg = colors.mantle },
