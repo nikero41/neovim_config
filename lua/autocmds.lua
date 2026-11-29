@@ -60,7 +60,16 @@ function Autocmds:setup()
 				end
 			)
 
-			if functionality.inlay_hints then vim.lsp.inlay_hint.enable(true, { bufnr = args.buf }) end
+			if functionality.inlay_hints then
+				local enabled = vim.b[args.buf].inlay_hints_enabled
+				if enabled == nil then
+					enabled = true
+					vim.b[args.buf].inlay_hints_enabled = enabled
+				end
+				if vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf }) ~= enabled then
+					vim.lsp.inlay_hint.enable(enabled, { bufnr = args.buf })
+				end
+			end
 
 			if functionality.code_lens then
 				local should_enable =
