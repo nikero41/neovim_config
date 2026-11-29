@@ -8,6 +8,7 @@ return {
 	end,
 	settings = {
 		basedpyright = {
+			disableOrganizeImports = true,
 			analysis = {
 				typeCheckingMode = "basic",
 				diagnosticMode = "workspace",
