@@ -51,35 +51,42 @@ return {
 		},
 	},
 	{
-		"supermaven-inc/supermaven-nvim",
-		event = "InsertEnter",
+		"milanglacier/minuet-ai.nvim",
+		event = "FileType",
 		opts = {
-			log_level = "off",
-			keymaps = {
-				accept_suggestion = "<M-r>",
-				clear_suggestion = "<C-h>",
-				accept_word = "<C-w>",
+			provider = "openai_fim_compatible",
+			n_completions = 1,
+			context_window = 8000,
+			debounce = 300,
+			request_timeout = 5,
+			provider_options = {
+				openai_fim_compatible = {
+					name = "Ollama",
+					end_point = "http://localhost:11434/v1/completions",
+					model = "qwen2.5-coder:7b-base",
+					api_key = function() return "ollama" end,
+					optional = { max_tokens = 128 },
+				},
 			},
-			ignore_filetypes = {
-				"neo-tree-popup",
-				"DressingInput",
-				"bigfile",
-				"snacks_input",
-				"neo-tree",
-				"noice",
-				"qf",
-				"help",
-				"snacks_dashboard",
-				"AgenticChat",
-				"AgenticInput",
-				"AgenticFiles",
+			blink = { enable_auto_complete = false },
+			virtualtext = {
+				auto_trigger_ft = { "*" },
+				keymap = {
+					accept = nil,
+					accept_line = "<M-r>",
+					accept_word = "<C-w>",
+					accept_n_lines = nil,
+					prev = "<M-[>",
+					next = "<M-]>",
+					dismiss = "<C-h>",
+				},
 			},
 		},
 		init = function()
 			vim.g.ai_accept = function()
-				local suggestion = require("supermaven-nvim.completion_preview")
-				if suggestion.has_suggestion() then
-					vim.schedule(function() suggestion.on_accept_suggestion() end)
+				local suggestion = require("minuet.virtualtext").action
+				if suggestion.is_visible() then
+					suggestion.accept()
 					return true
 				end
 			end
