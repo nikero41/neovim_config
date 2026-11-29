@@ -100,6 +100,7 @@ return {
 				---@type lsp.FoldingRangeKind[]
 				kinds = { "imports" },
 			},
+			useLspFoldsWithTreesitterFallback = { enabled = true },
 		},
 	},
 }
