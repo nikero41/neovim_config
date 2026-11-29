@@ -119,12 +119,6 @@ function Autocmds:setup()
 			if vim.bo.buftype ~= "nofile" then vim.cmd.checktime() end
 		end,
 	})
-
-	vim.api.nvim_create_autocmd("LspProgress", {
-		desc = "Show progress bar for LSP progress on terminal",
-		group = vim.api.nvim_create_augroup("terminal-progress-bar", { clear = true }),
-		callback = function(args) require("nikero.progress_bar"):on_lsp_progress(args) end,
-	})
 end
 
 return Autocmds
