@@ -12,6 +12,13 @@ local function default_config_args(config_name, opts)
 	return { opts.arg or "--config", config.default_config_path }
 end
 
+---@param bufnr integer
+---@return boolean
+local function is_github_workflow(bufnr)
+	local parent = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+	return vim.endswith(parent, "/.github/workflows")
+end
+
 ---@type LazySpec
 return {
 	{
@@ -38,7 +45,7 @@ return {
 				make = { "checkmake" },
 				python = { "mypy" },
 				sql = { "sqlfluff" },
-				yaml = { "yamllint" },
+				yaml = { "yamllint", "actionlint" },
 			}
 
 			for _, language in ipairs(require("filetypes").javascript) do
@@ -92,6 +99,7 @@ return {
 				vim.api.nvim_buf_call(bufnr, function()
 					local ok, msg = pcall(lint.try_lint, nil, {
 						filter = function(linter)
+							if linter.name == "actionlint" then return is_github_workflow(bufnr) end
 							return linter.name ~= "eslint_d"
 								or vim.tbl_contains(tools:get_js_tools(bufnr).linter, "eslint")
 						end,
@@ -202,7 +210,10 @@ return {
 				scss = with_js_formatters({}),
 				html = with_js_formatters({}),
 				graphql = with_js_formatters({}),
-				yaml = with_js_formatters({}),
+				yaml = function(bufnr)
+					if is_github_workflow(bufnr) then return { "oxfmt", lsp_format = "prefer" } end
+					return with_js_formatters({})
+				end,
 			})
 
 			for _, language in ipairs(require("filetypes").javascript) do

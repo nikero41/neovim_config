@@ -107,6 +107,10 @@ return {
 
 				"dotenv-linter",
 
+				-- GitHub Actions
+				"actionlint",
+				"gh-actions-language-server",
+
 				-- Go
 				"delve",
 				"gopls",
