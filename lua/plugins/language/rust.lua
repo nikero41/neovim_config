@@ -31,6 +31,13 @@ return {
 						["rust-analyzer"] = {
 							cargo = { allFeatures = true },
 							procMacro = { enable = true },
+							inlayHints = {
+								closureCaptureHints = { enable = true },
+								lifetimeElisionHints = {
+									enable = "skip_trivial",
+									useParameterNames = true,
+								},
+							},
 							files = {
 								excludeDirs = { ".direnv", ".git", "target" },
 							},
