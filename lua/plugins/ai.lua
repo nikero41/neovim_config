@@ -71,6 +71,7 @@ return {
 			blink = { enable_auto_complete = false },
 			virtualtext = {
 				auto_trigger_ft = { "*" },
+				show_on_completion_menu = true,
 				keymap = {
 					accept = nil,
 					accept_line = "<M-r>",

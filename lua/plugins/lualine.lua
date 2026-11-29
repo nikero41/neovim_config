@@ -99,6 +99,12 @@ return {
 					},
 					lualine_x = {
 						{
+							require("minuet.lualine"),
+							display_on_idle = false,
+							fmt = function(text) return text:match("%S+$") or "" end,
+							color = { fg = colors.overlay0 },
+						},
+						{
 							function()
 								local linters = require("lint").get_running()
 								return require("icons").status.working .. "  " .. table.concat(linters, ", ")
