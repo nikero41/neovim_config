@@ -209,6 +209,7 @@ return {
 				css = with_js_formatters({}),
 				scss = with_js_formatters({}),
 				html = with_js_formatters({}),
+				htmlangular = { "prettierd", lsp_format = "never" },
 				graphql = with_js_formatters({}),
 				yaml = function(bufnr)
 					if is_github_workflow(bufnr) then return { "oxfmt", lsp_format = "prefer" } end
@@ -242,7 +243,12 @@ return {
 				},
 				prettierd = {
 					condition = function(_, ctx)
-						return vim.tbl_contains(tools:get_js_tools(ctx.buf).formatter, "prettier")
+						return vim.bo[ctx.buf].filetype == "htmlangular"
+							or vim.tbl_contains(tools:get_js_tools(ctx.buf).formatter, "prettier")
+					end,
+					append_args = function(_, ctx)
+						if vim.bo[ctx.buf].filetype == "htmlangular" then return { "--parser=angular" } end
+						return {}
 					end,
 					env = { PRETTIERD_DEFAULT_CONFIG = tools.configs.prettier.default_config_path },
 				},

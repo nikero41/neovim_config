@@ -16,6 +16,10 @@ local Filetypes = {
 function Filetypes:setup()
 	vim.filetype.add({
 		extension = {
+			html = function(path, bufnr)
+				if vim.fs.root(path, "angular.json") then return "htmlangular" end
+				return require("vim.filetype.detect").html(path, bufnr)
+			end,
 			podspec = "ruby",
 			tmux = "tmux",
 			gitconfig = "gitconfig",
@@ -37,6 +41,7 @@ function Filetypes:setup()
 			["dot-zshrc"] = "zsh",
 		},
 		pattern = {
+			[".*%.component%.html"] = "htmlangular",
 			["%.env%.[%w_.-]+"] = "dotenv",
 			["docker-compose.ya?ml"] = "yaml.docker-compose",
 			[".*/hypr/.*.conf"] = "hyprlang",

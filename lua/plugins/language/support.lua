@@ -84,6 +84,9 @@ return {
 			ensure_installed = {
 				"astro-language-server",
 
+				-- Angular
+				"angular-language-server",
+
 				-- Shell
 				"shuck",
 				"shellcheck",

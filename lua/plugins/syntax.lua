@@ -7,6 +7,7 @@ return {
 		cmd = { "TSInstall", "TSInstallFromGrammar", "TSUpdate", "TSUninstall", "TSLog" },
 		config = function()
 			require("nvim-treesitter").install({
+				"angular",
 				"astro",
 				"bash",
 				"zsh",
